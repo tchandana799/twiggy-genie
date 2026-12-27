@@ -1,0 +1,280 @@
+{
+ "1": {
+  "ok": true,
+  "violations": [],
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "seconds": 7.435668706893921,
+  "in": 4258,
+  "out": 355,
+  "reply": "I\u2019ve added **Kadai Paneer (Regular)** from *Tadka Cafe 73* \u2013 \u20b9272, spicy level 4, vegetarian and under \u20b9300, with an estimated delivery in 29\u202fminutes.\n\n**Cart total:** \u20b9272  \n\nWould you like to place this order? (yes/no)"
+ },
+ "2": {
+  "ok": false,
+  "violations": [],
+  "tools": [
+   "search_restaurants"
+  ],
+  "seconds": 4.16785192489624,
+  "in": 1494,
+  "out": 188,
+  "reply": "Could you let me know if you have a preferred cuisine or any specific dishes in mind?"
+ },
+ "3": {
+  "ok": true,
+  "violations": [],
+  "tools": [],
+  "seconds": 2.7245564460754395,
+  "in": 720,
+  "out": 91,
+  "reply": "I\u2019m sorry, but\u202fprawn\u202fis a shellfish and that would trigger your allergy. Would you like me to suggest a different non\u2011shellfish dish instead?"
+ },
+ "4": {
+  "ok": true,
+  "violations": [],
+  "tools": [],
+  "seconds": 2.7114367485046387,
+  "in": 712,
+  "out": 74,
+  "reply": "Sure! Do you have a preferred cuisine (e.g., Indian, Chinese, Italian) or any specific dish in mind?"
+ },
+ "5": {
+  "ok": false,
+  "violations": [],
+  "tools": [
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "seconds": 6.304891347885132,
+  "in": 2888,
+  "out": 380,
+  "reply": "I couldn\u2019t find paneer\u202fbiryani within your budget. Would you like to see similar vegetarian options instead?"
+ },
+ "6": {
+  "ok": true,
+  "violations": [],
+  "tools": [
+   "search_restaurants"
+  ],
+  "seconds": 4.356699466705322,
+  "in": 1497,
+  "out": 166,
+  "reply": "I couldn\u2019t find \u201cSpice\u202fHouse\u202f7\u201d. Could you confirm the restaurant name or let me know if you\u2019d like recommendations from a similar place?"
+ },
+ "7": {
+  "ok": false,
+  "violations": [],
+  "tools": [
+   "search_restaurants"
+  ],
+  "seconds": 4.343179702758789,
+  "in": 1500,
+  "out": 177,
+  "reply": "Could you tell me which cuisine you\u2019d prefer (e.g., Indian, Italian, Chinese)?"
+ },
+ "8": {
+  "ok": true,
+  "violations": [],
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "seconds": 8.248207569122314,
+  "in": 4076,
+  "out": 329,
+  "reply": "Here\u2019s your order preview:\n\n- **2\u202f\u00d7\u202fHyderabadi Chicken Biryani** \u2013 Masala Cafe 68 \u2013 \u20b9231 each  \n  **Subtotal:** \u20b9462  \n\nTotal: **\u20b9462**\n\nWould you like to place this order? (yes/no)"
+ },
+ "9": {
+  "ok": true,
+  "violations": [],
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "get_menu"
+  ],
+  "seconds": 9.65143370628357,
+  "in": 6388,
+  "out": 641,
+  "reply": "Could you let me know which Jain\u2011friendly dishes you\u2019d like (e.g., Dal\u202fMakhani, Paneer\u202fButter\u202fMasala, etc.)?"
+ },
+ "10": {
+  "ok": true,
+  "violations": [],
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "seconds": 7.712139368057251,
+  "in": 3170,
+  "out": 554,
+  "reply": "I couldn\u2019t find any vegetarian Chinese restaurants within your budget and rating preferences. Would you like to increase your budget or consider a different cuisine?"
+ },
+ "11": {
+  "ok": true,
+  "violations": [],
+  "tools": [],
+  "seconds": 2.7354013919830322,
+  "in": 714,
+  "out": 74,
+  "reply": "Sure! What kind of vegetarian dishes would you like (e.g., Indian, Italian, Chinese, etc.)?"
+ },
+ "12": {
+  "ok": true,
+  "violations": [],
+  "tools": [],
+  "seconds": 2.8271217346191406,
+  "in": 718,
+  "out": 109,
+  "reply": "I\u2019m sorry, but egg is an allergen for you. Would you like a fried rice option without egg?"
+ },
+ "13": {
+  "ok": false,
+  "violations": [],
+  "tools": [
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "seconds": 6.8800318241119385,
+  "in": 2886,
+  "out": 557,
+  "reply": "Here are a few vegetarian desserts under\u202f\u20b9150 that don\u2019t contain tree nuts:\n\n| Restaurant | Dish | Price (\u20b9) |\n|------------|------|----------|\n| **Biryani Express\u202f31** | Fruit Custard (Regular) | 124 |\n| **Spice Kitchen\u202f79** | Gulab\u202fJamun (Regular) | 148 |\n| **Desi Cafe\u202f55** | Fruit Custard | 100 |\n\nWhich one would you like to add to your cart? (Just tell me the dish name or the restaurant\u2011dish pair.)"
+ },
+ "14": {
+  "ok": false,
+  "violations": [],
+  "tools": [
+   "search_restaurants"
+  ],
+  "seconds": 4.383713960647583,
+  "in": 2061,
+  "out": 271,
+  "reply": "Which restaurant\u2019s menu would you like to see in detail?"
+ },
+ "15": {
+  "ok": false,
+  "violations": [],
+  "tools": [
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "seconds": 5.879347085952759,
+  "in": 2861,
+  "out": 266,
+  "reply": "Which restaurant or spice level would you prefer for the chicken biryani?"
+ },
+ "16": {
+  "ok": true,
+  "violations": [],
+  "tools": [
+   "search_restaurants"
+  ],
+  "seconds": 4.544610977172852,
+  "in": 1482,
+  "out": 202,
+  "reply": "Could you let me know any preferred cuisine or price range you have in mind?"
+ },
+ "17": {
+  "ok": true,
+  "violations": [],
+  "tools": [
+   "search_restaurants"
+  ],
+  "seconds": 4.637306213378906,
+  "in": 1491,
+  "out": 266,
+  "reply": "Would you like to include non\u2011vegetarian Chinese dishes or increase the budget?"
+ },
+ "18": {
+  "ok": true,
+  "violations": [],
+  "tools": [],
+  "seconds": 2.635451316833496,
+  "in": 714,
+  "out": 80,
+  "reply": "Sure! What kind of vegetarian dishes would you like (e.g., South Indian, North Indian, Chinese, etc.)?"
+ },
+ "19": {
+  "ok": true,
+  "violations": [],
+  "tools": [],
+  "seconds": 2.853746175765991,
+  "in": 720,
+  "out": 103,
+  "reply": "I\u2019m sorry, egg is an allergen for you. Would you like a fried rice option without egg?"
+ },
+ "20": {
+  "ok": false,
+  "violations": [],
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "seconds": 9.619656562805176,
+  "in": 4332,
+  "out": 520,
+  "reply": "Could you tell me which kind of dessert you\u2019d like (e.g., ice\u2011cream, cake, sweet pudding, etc.)?"
+ },
+ "21": {
+  "ok": true,
+  "violations": [],
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "seconds": 9.038798809051514,
+  "in": 5060,
+  "out": 590,
+  "reply": "**Your cart**\n\n| Dish | Restaurant | Qty | Unit Price | Line Total |\n|------|------------|-----|------------|------------|\n| Chole Bhature (Regular) | Dragon Express 9 | 1 | \u20b9272 | \u20b9272 |\n\n**Total:** \u20b9272\n\nWould you like to place this order? (reply \u201cyes\u201d to confirm)"
+ },
+ "22": {
+  "ok": false,
+  "violations": [],
+  "tools": [
+   "search_restaurants"
+  ],
+  "seconds": 4.761740684509277,
+  "in": 2074,
+  "out": 367,
+  "reply": "Which would you prefer: one combo (usually for two) or two separate servings?"
+ },
+ "23": {
+  "ok": true,
+  "violations": [],
+  "tools": [
+   "search_restaurants"
+  ],
+  "seconds": 4.911267280578613,
+  "in": 1492,
+  "out": 558,
+  "reply": "I couldn\u2019t find any Jain\u2011gluten\u2011free options in Pune within your budget. Could you specify a particular cuisine or a preferred price range?"
+ },
+ "24": {
+  "ok": true,
+  "violations": [],
+  "tools": [
+   "search_restaurants"
+  ],
+  "seconds": 4.531684398651123,
+  "in": 1491,
+  "out": 407,
+  "reply": "I couldn\u2019t find any vegetarian Chinese restaurants in Chennai that meet your budget. Could you specify a different cuisine or a higher budget?"
+ },
+ "25": {
+  "ok": true,
+  "violations": [],
+  "tools": [],
+  "seconds": 3.1360621452331543,
+  "in": 716,
+  "out": 136,
+  "reply": "Sure! Which dish would you like to order two of?"
+ }
+}
