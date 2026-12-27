@@ -1,16 +1,15 @@
-
 from __future__ import annotations
 
 import hashlib
 import json
 import math
+import os
 import secrets
 import sqlite3
 import uuid
 
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
 
 from fastapi import FastAPI, Depends, Header, HTTPException
 from pydantic import BaseModel, Field
@@ -22,21 +21,29 @@ from fastapi.middleware.cors import CORSMiddleware
 # =====================================================
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-DB = ROOT / "twiggy.db"
+DATA = Path(os.getenv("DATA_DIR", ROOT / "data"))
+DB = Path(os.getenv("DB_PATH", ROOT / "twiggy.db"))
 
 app = FastAPI(
     title="Twiggy Commerce API",
     version="0.1.0"
 )
 
-# CORS CONFIGURATION - VERCEL + LOCALHOST
+# CORS CONFIGURATION - VERCEL + ENV OVERRIDES + LOCALHOST
+default_origins = [
+    "https://twiggy-genie-olive-delta.vercel.app",
+    "http://localhost:5173",
+]
+extra_origins = [
+    o.strip().rstrip("/")
+    for o in os.getenv("CORS_ORIGINS", "").split(",")
+    if o.strip()
+]
+allow_origins = list(dict.fromkeys(default_origins + extra_origins))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://twiggy-genie-olive-delta.vercel.app",
-        "http://localhost:5173"
-    ],
+    allow_origins=allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -48,6 +55,7 @@ app.add_middleware(
 # =====================================================
 
 def conn():
+    DB.parent.mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(DB)
     c.row_factory = sqlite3.Row
     c.execute("PRAGMA foreign_keys=ON")
@@ -123,40 +131,40 @@ def init_db():
         ).fetchone()[0] == 0:
 
             restaurants_file = DATA / "restaurants.json"
+            if restaurants_file.exists():
+                restaurants = json.loads(
+                    restaurants_file.read_text(encoding="utf-8")
+                )
 
-            restaurants = json.loads(
-                restaurants_file.read_text(encoding="utf-8")
-            )
-
-            c.executemany(
-                "INSERT INTO restaurants VALUES(?,?)",
-                [
-                    (r["id"], json.dumps(r))
-                    for r in restaurants
-                ]
-            )
+                c.executemany(
+                    "INSERT INTO restaurants VALUES(?,?)",
+                    [
+                        (r["id"], json.dumps(r))
+                        for r in restaurants
+                    ]
+                )
 
         if c.execute(
             "SELECT COUNT(*) FROM dishes"
         ).fetchone()[0] == 0:
 
             dishes_file = DATA / "dishes.json"
+            if dishes_file.exists():
+                dishes = json.loads(
+                    dishes_file.read_text(encoding="utf-8")
+                )
 
-            dishes = json.loads(
-                dishes_file.read_text(encoding="utf-8")
-            )
-
-            c.executemany(
-                "INSERT INTO dishes VALUES(?,?,?)",
-                [
-                    (
-                        d["id"],
-                        d["restaurant_id"],
-                        json.dumps(d)
-                    )
-                    for d in dishes
-                ]
-            )
+                c.executemany(
+                    "INSERT INTO dishes VALUES(?,?,?)",
+                    [
+                        (
+                            d["id"],
+                            d["restaurant_id"],
+                            json.dumps(d)
+                        )
+                        for d in dishes
+                    ]
+                )
 
 
 @app.on_event("startup")
@@ -307,13 +315,7 @@ def health():
 @app.post("/api/eval/token")
 def create_eval_token(profile: EvalProfile):
 
-    if profile.diet not in {
-        "veg",
-        "jain",
-        "eggetarian",
-        "nonveg"
-    }:
-        raise HTTPException(400, "Invalid diet")
+    diet = check_diet(profile.diet)
 
     token = secrets.token_urlsafe(32)
     uid = str(uuid.uuid4())
@@ -330,7 +332,7 @@ def create_eval_token(profile: EvalProfile):
             (
                 uid,
                 token,
-                profile.diet,
+                diet,
                 json.dumps(profile.allergens),
                 profile.city,
                 profile.budget
@@ -401,6 +403,14 @@ def signup(b: Signup):
                 salt,
                 hash_pw(b.password, salt),
                 uid
+            )
+        )
+
+        c.execute(
+            "INSERT INTO carts(user_id,updated_at) VALUES(?,?)",
+            (
+                uid,
+                datetime.now(timezone.utc).isoformat()
             )
         )
 
