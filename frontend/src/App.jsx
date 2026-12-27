@@ -33,7 +33,7 @@ function App({ token }) {
     });
   }, [messages, loading]);
 
-  // Send message to backend
+  // Send message to Genie AI Backend
   async function sendMessage(text = message) {
     if (!text.trim() || loading) return;
 
@@ -48,10 +48,13 @@ function App({ token }) {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/chat`, {
+      const response = await fetch(`${API_URL}/chat`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          ...(token
+            ? { Authorization: `Bearer ${token}` }
+            : {})
         },
         body: JSON.stringify({
           message: userMessage,
