@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 import hashlib
@@ -29,21 +30,28 @@ app = FastAPI(
     version="0.1.0"
 )
 
-# CORS CONFIGURATION - VERCEL + ENV OVERRIDES + LOCALHOST
+
+# =====================================================
+# CORS CONFIGURATION - VERCEL + LOCALHOST
+# =====================================================
+
 default_origins = [
     "https://twiggy-genie-olive-delta.vercel.app",
     "http://localhost:5173",
 ]
+
 extra_origins = [
     o.strip().rstrip("/")
     for o in os.getenv("CORS_ORIGINS", "").split(",")
     if o.strip()
 ]
+
 allow_origins = list(dict.fromkeys(default_origins + extra_origins))
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allow_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -111,9 +119,7 @@ def init_db():
             status TEXT NOT NULL,
             created_at TEXT NOT NULL
         );
-        """)
 
-        c.executescript("""
         CREATE TABLE IF NOT EXISTS restaurants(
             id TEXT PRIMARY KEY,
             data TEXT NOT NULL
@@ -131,6 +137,7 @@ def init_db():
         ).fetchone()[0] == 0:
 
             restaurants_file = DATA / "restaurants.json"
+
             if restaurants_file.exists():
                 restaurants = json.loads(
                     restaurants_file.read_text(encoding="utf-8")
@@ -149,6 +156,7 @@ def init_db():
         ).fetchone()[0] == 0:
 
             dishes_file = DATA / "dishes.json"
+
             if dishes_file.exists():
                 dishes = json.loads(
                     dishes_file.read_text(encoding="utf-8")
@@ -446,6 +454,9 @@ def login(b: Login):
             "SELECT token FROM users WHERE id=?",
             (a["user_id"],)
         ).fetchone()
+
+        if not user:
+            raise HTTPException(401, "User account not found")
 
         return {"token": user["token"]}
 
