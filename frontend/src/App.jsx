@@ -1,11 +1,12 @@
-
 import { useState, useEffect, useRef } from "react";
 import "./App.css";
 
-// Twiggy Genie Backend URL
-const API_URL = import.meta.env.DEV
-  ? "http://localhost:5000"
-  : "https://twiggy-genie-u42w.onrender.com";
+// Twiggy Genie Backend URL (prefers VITE_API_URL from Vercel/local .env)
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:5000"
+    : "https://twiggy-genie-u42w.onrender.com");
 
 function App({ token }) {
   const [message, setMessage] = useState("");
@@ -19,9 +20,7 @@ function App({ token }) {
 
   const [loading, setLoading] = useState(false);
   const [cart, setCart] = useState(null);
-  const [sessionId, setSessionId] = useState(
-    () => crypto.randomUUID()
-  );
+  const [sessionId, setSessionId] = useState(() => crypto.randomUUID());
 
   const messagesEndRef = useRef(null);
   const voice = useRef(false);
@@ -48,13 +47,12 @@ function App({ token }) {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/chat`, {
+      // If your backend uses "/chat" instead of "/api/chat", change it here
+      const response = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          ...(token
-            ? { Authorization: `Bearer ${token}` }
-            : {})
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
         },
         body: JSON.stringify({
           message: userMessage,
@@ -63,13 +61,20 @@ function App({ token }) {
         })
       });
 
-      const data = await response.json();
+      const responseText = await response.text();
+      let data = {};
+
+      try {
+        data = responseText ? JSON.parse(responseText) : {};
+      } catch {
+        data = { error: responseText || `Server error: ${response.status}` };
+      }
 
       if (!response.ok) {
         throw new Error(
           data.detail ||
-          data.error ||
-          `Server error: ${response.status}`
+            data.error ||
+            `Server error: ${response.status}`
         );
       }
 
@@ -104,7 +109,6 @@ function App({ token }) {
         speech.lang = "en-IN";
         window.speechSynthesis.speak(speech);
       }
-
     } catch (error) {
       console.error("Twiggy Genie Error:", error);
 
@@ -120,7 +124,6 @@ function App({ token }) {
       ]);
 
       voice.current = false;
-
     } finally {
       setLoading(false);
     }
@@ -129,8 +132,7 @@ function App({ token }) {
   // Voice input
   function listen() {
     const Recognition =
-      window.SpeechRecognition ||
-      window.webkitSpeechRecognition;
+      window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (!Recognition) {
       alert("Voice input works best in Google Chrome.");
@@ -144,8 +146,7 @@ function App({ token }) {
     recognition.interimResults = false;
 
     recognition.onresult = (event) => {
-      const transcript =
-        event.results[0][0].transcript;
+      const transcript = event.results[0][0].transcript;
 
       voice.current = true;
       sendMessage(transcript.replace(/[.]$/, ""));
@@ -177,20 +178,13 @@ function App({ token }) {
 
   return (
     <div className="app">
-
       {/* SIDEBAR */}
       <aside className="sidebar">
-
         <h2>🍃 Twiggy Genie</h2>
 
-        <p className="tagline">
-          Your AI Food Companion
-        </p>
+        <p className="tagline">Your AI Food Companion</p>
 
-        <button
-          className="new-chat"
-          onClick={newChat}
-        >
+        <button className="new-chat" onClick={newChat}>
           + New Chat
         </button>
 
@@ -204,7 +198,6 @@ function App({ token }) {
 
         {/* LIVE CART */}
         <div className="side-section">
-
           <p>LIVE CART</p>
 
           {cart?.items?.length ? (
@@ -217,72 +210,47 @@ function App({ token }) {
             <span>Empty</span>
           )}
 
-          {cart?.items?.length > 0 && (
-            <strong>
-              Total: ₹{cart.total}
-            </strong>
-          )}
-
+          {cart?.items?.length > 0 && <strong>Total: ₹{cart.total}</strong>}
         </div>
 
         {/* PROFILE */}
         <div className="profile">
-
           <div className="avatar">G</div>
 
           <div>
             <strong>Guest User</strong>
             <small>Food Explorer</small>
           </div>
-
         </div>
-
       </aside>
 
       {/* MAIN CONTENT */}
       <main className="main">
-
         <header className="topbar">
-
           <div>
             <h3>Twiggy AI Assistant</h3>
-            <small>
-              Your personal food ordering assistant
-            </small>
+            <small>Your personal food ordering assistant</small>
           </div>
 
-          <span className="online">
-            ● Online
-          </span>
-
+          <span className="online">● Online</span>
         </header>
 
         <section className="chat">
-
           {/* WELCOME */}
           <div className="welcome">
-
             <div className="food-icon">🍕</div>
 
-            <h1>
-              What are you craving today?
-            </h1>
+            <h1>What are you craving today?</h1>
 
             <p>
-              Tell me what you want.
-              I'll find the perfect food for you.
+              Tell me what you want. I'll find the perfect food for you.
             </p>
-
           </div>
 
           {/* MESSAGES */}
           <div className="messages">
-
             {messages.map((item, index) => (
-              <div
-                key={index}
-                className={`message ${item.role}`}
-              >
+              <div key={index} className={`message ${item.role}`}>
                 {item.text}
               </div>
             ))}
@@ -294,12 +262,10 @@ function App({ token }) {
             )}
 
             <div ref={messagesEndRef} />
-
           </div>
 
           {/* SUGGESTIONS */}
           <div className="suggestions">
-
             {[
               "Find vegetarian food",
               "Restaurants in Bengaluru",
@@ -313,17 +279,13 @@ function App({ token }) {
                 {item}
               </button>
             ))}
-
           </div>
 
           {/* CHAT INPUT */}
           <div className="input-area">
-
             <input
               value={message}
-              onChange={(event) =>
-                setMessage(event.target.value)
-              }
+              onChange={(event) => setMessage(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === "Enter") {
                   sendMessage();
@@ -349,17 +311,13 @@ function App({ token }) {
             >
               ➤
             </button>
-
           </div>
 
           <p className="footer-note">
             Powered by Twiggy Commerce API and MCP
           </p>
-
         </section>
-
       </main>
-
     </div>
   );
 }
